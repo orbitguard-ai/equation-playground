@@ -45,7 +45,7 @@ form{display:flex;gap:10px}
 #go::after{content:"";position:absolute;inset:-20% auto -20% -40%;width:26%;background:#fff8;transform:skewX(-20deg);animation:shine 2.6s infinite}
 @keyframes shine{60%,100%{left:130%}}
 #msg{margin:6px 6px 0;font-size:15px;line-height:1.3;overflow-wrap:anywhere}#knobs span{display:block;overflow:hidden;text-overflow:ellipsis}#warn{margin:0 0 12px;font-size:13px}#pal span{white-space:nowrap}
-#cfg,.sheet{position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + 70px);right:max(16px,3vw,env(safe-area-inset-right,0px));width:min(520px,calc(100% - 32px));max-height:calc(100% - 100px);overflow:auto;padding:20px 22px;border-radius:30px;background:linear-gradient(#fff,#ffe9f3);box-shadow:inset 0 4px 2px #fff,0 14px 40px #0007;animation:pop .4s cubic-bezier(.3,1.7,.5,1)}#book{padding-bottom:12px}#find{width:100%;height:48px;border:0;border-radius:24px;padding:0 18px;background:#ffe3f0;font-size:17px}#list h3{margin:16px 0 6px;font-size:18px}#list button{display:block;width:100%;text-align:left;margin:0 0 9px;padding:7px 16px;border-radius:18px;line-height:1.25;overflow-wrap:anywhere}#list small{display:block;font-size:14px}#cfg h2,.sheet h2{margin:0 0 10px;font-size:24px;line-height:1.1}#cfg h3{margin:16px 0 8px;font-size:18px}#langs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:16px}#langs button{padding:6px 8px;line-height:1.25;border-radius:18px}#langs small{display:block;font-size:13px}#msg:empty{display:none}
+#cfg,.sheet{position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + 70px);right:max(16px,3vw,env(safe-area-inset-right,0px));width:min(520px,calc(100% - 32px));max-height:calc(100% - 100px);overflow:auto;padding:20px 22px;border-radius:30px;background:linear-gradient(#fff,#ffe9f3);box-shadow:inset 0 4px 2px #fff,0 14px 40px #0007;animation:pop .4s cubic-bezier(.3,1.7,.5,1)}#book{padding-bottom:12px}#find{width:100%;height:48px;border:0;border-radius:24px;padding:0 18px;background:#ffe3f0;font-size:17px}#list h3{margin:16px 0 6px;font-size:18px}#list button{display:block;width:100%;text-align:left;margin:0 0 9px;padding:7px 16px;border-radius:18px;line-height:1.25;overflow-wrap:anywhere}#list small{display:block;font-size:14px}#cfg h2,.sheet h2{margin:0 0 10px;font-size:24px;line-height:1.1}#cfg h3{margin:16px 0 8px;font-size:18px}#snd{position:absolute;left:max(16px,3vw,env(safe-area-inset-left,0px));width:56px;height:56px;padding:0;border-radius:50%;display:grid;place-items:center}#snd[aria-pressed=true] .off,#snd[aria-pressed=false] .on{display:none}#snd[aria-pressed=false]{background:linear-gradient(#eee,#c9bccf)}#novoice{margin:0 0 10px;font-size:14px;color:#a1083f}#vbox select{width:100%;height:46px;border:0;border-radius:23px;padding:0 14px;margin-bottom:10px;font:inherit;font-size:16px;color:inherit;background:#ffe3f0}#vbox{margin-bottom:4px}#langs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:16px}#langs button{padding:6px 8px;line-height:1.25;border-radius:18px}#langs small{display:block;font-size:13px}#msg:empty{display:none}
 #ai{margin:6px 0 0}
 #knobs{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:14px;margin-top:8px}
 #knobs label{font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden}
@@ -76,9 +76,10 @@ input[type=range]::-moz-range-thumb{border:0;width:36px;height:36px;border-radiu
 <h1 id="ttl" aria-label="Equation playground">Equation playground</h1>
 <div><button id="play" type="button">Pause</button><button id="grid" type="button" aria-pressed="false">Graph</button><button id="zout" type="button" aria-label="Zoom out">−</button><button id="zin" type="button" aria-label="Zoom in">+</button><button id="lib" type="button" aria-label="Formula library">∑</button><button id="gear" type="button" aria-label="Settings"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div>
 </header>
+<button id="snd" type="button" aria-pressed="true" aria-label="Sound"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.500 9.5z" fill="currentColor"/><path class="on" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
 <button id="pal" type="button"><span class="face" aria-hidden="true"><i></i><i></i></span><span id="palt">Explain it</span></button>
-<section id="talk" hidden aria-live="polite"><h2 id="th">What’s going on</h2><p id="say"></p><p id="warn"></p><button id="shut" type="button">Got it</button></section>
-<section id="cfg" hidden aria-labelledby="ch"><h2 id="ch">Settings</h2><button id="snd" type="button" aria-pressed="false">Sound</button><h3 id="lh">Language</h3><div id="langs"></div><button id="done" type="button">Got it</button></section>
+<section id="talk" hidden aria-live="polite"><h2 id="th">What’s going on</h2><p id="say"></p><p id="novoice" hidden>This device has no voice installed for this language.</p><p id="warn"></p><button id="hear" type="button" aria-pressed="false">Listen</button> <button id="shut" type="button">Got it</button></section>
+<section id="cfg" hidden aria-labelledby="ch"><h2 id="ch">Settings</h2><div id="vbox"><h3 id="vh">Voice</h3><select id="who" aria-labelledby="vh"></select><label id="rl">0.7× – 1.3×<input id="rate" type="range" min="0.7" max="1.3" step="0.1" value="0.9"></label><button id="try" type="button">Listen</button></div><h3 id="lh">Language</h3><div id="langs"></div><button id="done" type="button">Got it</button></section>
 <section id="book" class="sheet" hidden aria-labelledby="bh"><h2 id="bh">Formulas</h2><input id="find" type="search" placeholder="Search" aria-label="Search formulas" autocomplete="off"><div id="list"></div></section>
 <div id="dock">
 <form id="f"><input id="eq" aria-label="Your equation" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200"><button id="go">Launch</button></form>
@@ -94,7 +95,7 @@ input[type=range]::-moz-range-thumb{border:0;width:36px;height:36px;border-radiu
 const $ = id => document.getElementById(id), cv = $('c'), g = cv.getContext('2d');
 const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, k) => a + (b - a) * k;
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-let w = 1, h = 1, sh = 1, T = 0, clock = 0, last = 0, playing = !calm.matches, sound = false, graph = false;
+let w = 1, h = 1, sh = 1, T = 0, clock = 0, last = 0, playing = !calm.matches, sound = true, graph = false;
 let world = null, wipe = null, bits = [], ptr = null, sample = null;
 
 /* ---------- Languages: English and the 22 scheduled languages of India ---------- */
@@ -288,11 +289,66 @@ function ball(x, y, r, [hi, mid, lo]) { // one glossy ball
   g.fillStyle = '#ffffffc8'; g.beginPath(); g.ellipse(x - r * .32, y - r * .5, r * .34, r * .18, -.5, 0, TAU); g.fill();
 }
 const sweets = [['#fff2a0', '#ffc21a', '#d97800'], ['#c9fbff', '#2fd0ee', '#0a7d9c'], ['#e0ffc0', '#8be02a', '#3d8a00'], ['#ffd9f0', '#ff5cb8', '#a8106a'], ['#ffe0cc', '#ff7a3c', '#b83200'], ['#e6daff', '#9a6bff', '#4a1fb8']];
-let audio; const notes = [262, 294, 330, 392, 440, 523, 587, 659, 784, 880, 1047];
-function plink(i, vol = .08) {
-  if (!sound || !audio) return; const o = audio.createOscillator(), a = audio.createGain(), n = audio.currentTime;
-  o.type = 'triangle'; o.frequency.value = notes[i % notes.length]; a.gain.setValueAtTime(vol, n); a.gain.exponentialRampToValueAtTime(.0001, n + .7); o.connect(a).connect(audio.destination); o.start(); o.stop(n + .7);
+/* every world has its own instrument and its own background sound */
+let audio, out, duck, amb = null, hiss, lastHit = 0; const notes = [262, 294, 330, 392, 440, 523, 587, 659, 784, 880, 1047];
+function tune() { // browsers allow sound only after a touch
+  if (audio || !sound) return; try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch { sound = false; return; }
+  out = audio.createDynamicsCompressor(); duck = audio.createGain(); duck.connect(out); out.connect(audio.destination);
+  hiss = audio.createBuffer(1, audio.sampleRate * 3, audio.sampleRate); const d = hiss.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; ambient();
 }
+function tone(type, f, to, len, vol, at = 0, attack = .005) { const n = audio.currentTime + at, o = audio.createOscillator(), a = audio.createGain(); o.type = type; o.frequency.setValueAtTime(f, n); if (to !== f) o.frequency.exponentialRampToValueAtTime(to, n + len); a.gain.setValueAtTime(.0001, n); a.gain.exponentialRampToValueAtTime(vol, n + attack); a.gain.exponentialRampToValueAtTime(.0001, n + len); o.connect(a).connect(duck); o.start(n); o.stop(n + len + .02); }
+function wash(type, f, to, len, vol) { const n = audio.currentTime, b = audio.createBufferSource(), q = audio.createBiquadFilter(), a = audio.createGain(); b.buffer = hiss; q.type = type; q.Q.value = 1.2; q.frequency.setValueAtTime(f, n); q.frequency.exponentialRampToValueAtTime(to, n + len); a.gain.setValueAtTime(vol, n); a.gain.exponentialRampToValueAtTime(.0001, n + len); b.connect(q).connect(a).connect(duck); b.start(n, Math.random()); b.stop(n + len); }
+const play = {
+  sea: () => { wash('lowpass', 2600, 300, .7, .5); tone('sine', 500, 160, .18, .15); }, // splash
+  space: (f, big) => big ? (wash('lowpass', 900, 50, 1.6, .9), tone('sine', 130, 30, 1.4, .6)) : tone('sawtooth', f * 3, f / 3, .4, .07), // boom, zap
+  candy: f => { tone('sine', f, f, .5, .16); tone('sine', f * 4, f * 4, .12, .05); }, // marimba
+  flower: f => [1, 1.25, 1.5, 2].forEach((m, i) => tone('triangle', f * m, f * m, .9, .07, i * .06)), // harp
+  spring: () => { tone('sine', 140, 420, .16, .25); tone('sine', 420, 180, .34, .2, .15); }, // boing
+  flow: f => tone('sine', f, f * 2.6, .13, .22), // water drop
+  chaos: f => { tone('square', f / 2, f, .25, .05); tone('sawtooth', f * 1.01, f / 2, .3, .05); }, // synth
+  hills: f => { tone('triangle', f / 2, f / 2, 1.1, .2); tone('sine', f * 1.5, f * 1.5, .3, .05); }, // kalimba
+  shape: () => { tone('sine', 95, 45, .2, .6); tone('sine', 80, 40, .24, .45, .22); }, // heartbeat
+  trace: f => { tone('sine', f * 2, f * 2, .8, .07); tone('sine', f * 6, f * 6, .25, .025); } // music box
+};
+function plink(i = 4, vol = 0) { if (!sound || !audio || !current || audio.currentTime - lastHit < .035) return; lastHit = audio.currentTime; play[current.kind](notes[Math.abs(Math.round(i)) % notes.length], vol > .1); }
+function ambient() {
+  if (!audio) return; const n = audio.currentTime; if (amb) { const old = amb; old.g.gain.cancelScheduledValues(n); old.g.gain.setTargetAtTime(0, n, .25); setTimeout(() => old.all.forEach(o => { try { o.stop(); } catch { } }), 1500); amb = null; }
+  if (!sound || !playing || !current || document.hidden) return;
+  const a = amb = { g: audio.createGain(), all: [] }, mk = (o, to) => { o.connect(to); o.start(); a.all.push(o); return o; }, wob = (p, hz, amt) => { const l = audio.createOscillator(), k = audio.createGain(); l.frequency.value = hz; k.gain.value = amt; k.connect(p); mk(l, k); }, osc = (t, f, v, to = a.g) => { const o = audio.createOscillator(), k = audio.createGain(); o.type = t; o.frequency.value = f; k.gain.value = v; k.connect(to); mk(o, k); return [o, k]; }, wind = (t, f, q, v) => { const b = audio.createBufferSource(), c = audio.createBiquadFilter(), k = audio.createGain(); b.buffer = hiss; b.loop = true; c.type = t; c.frequency.value = f; c.Q.value = q; k.gain.value = v; c.connect(k).connect(a.g); mk(b, c); return [c, k]; };
+  a.g.gain.setValueAtTime(0, n); a.g.gain.setTargetAtTime(1, n, .5); a.g.connect(duck);
+  ({ sea: () => { const [c, k] = wind('lowpass', 520, .5, .16); wob(k.gain, .13, .11); wob(c.frequency, .09, 260); },
+    space: () => { osc('sine', 55, .16); osc('sine', 82.6, .1); const [, k] = osc('triangle', 220.7, .018); wob(k.gain, .2, .016); },
+    candy: () => { for (const f of [262, 330, 392]) { const [, k] = osc('sine', f, .012); wob(k.gain, .3 + f / 1000, .009); } },
+    flower: () => { const c = audio.createBiquadFilter(); c.type = 'lowpass'; c.frequency.value = 700; c.connect(a.g); const [o, k] = osc('sawtooth', 185, .03, c); wob(o.frequency, .7, 16); wob(k.gain, 23, .012); },
+    spring: () => { for (const f of [98, 147]) { const [, k] = osc('triangle', f, .035); wob(k.gain, 2, .03); } },
+    flow: () => { const [c] = wind('bandpass', 950, 5, .16); wob(c.frequency, .8, 380); wob(c.frequency, 3.1, 160); },
+    chaos: () => { const c = audio.createBiquadFilter(); c.type = 'lowpass'; c.frequency.value = 420; c.Q.value = 7; c.connect(a.g); osc('sawtooth', 65, .045, c); osc('sawtooth', 98.4, .035, c); wob(c.frequency, .5, 260); },
+    hills: () => { const [c, k] = wind('bandpass', 340, 3, .22); wob(c.frequency, .15, 150); wob(k.gain, .23, .12); },
+    shape: () => { osc('sine', 131, .03); osc('sine', 196, .02); },
+    trace: () => { const [, k] = osc('triangle', 196, .014); wob(k.gain, .5, .012); } })[current.kind]();
+}
+let beat = 0;
+function rhythm() { if (!sound || !audio || !playing || !world) return; const b = Math.floor(clock * (current.kind === 'shape' ? 1.1 : 4)); if (b === beat) return; beat = b; if (current.kind === 'shape') plink(); else if (current.kind === 'trace' && world.pts) { const p = world.pts[Math.floor(world.t % world.span / world.span * world.N)]; if (p && !isNaN(p[1])) plink((p[1] / world.m + 1) * 5); } }
+
+/* ---------- Speaking voice ---------- */
+const native = window.AndroidVoice, synth = window.speechSynthesis;
+const LISTEN = { en: 'Listen', hi: 'सुनें', bn: 'শুনুন', mr: 'ऐका', te: 'వినండి', ta: 'கேளுங்கள்', gu: 'સાંભળો', ur: 'سنیں', kn: 'ಕೇಳಿ', ml: 'കേൾക്കുക', or: 'ଶୁଣନ୍ତୁ', pa: 'ਸੁਣੋ', as: 'শুনক', ne: 'सुन्नुहोस्' }, VOICE = { en: 'Voice', hi: 'बोलने की आवाज़', bn: 'কণ্ঠ', mr: 'आवाज', te: 'స్వరం', ta: 'குரல்', gu: 'અવાજ', ur: 'آواز', kn: 'ಧ್ವನಿ', ml: 'ശബ്ദം', or: 'ସ୍ୱର', pa: 'ਆਵਾਜ਼', as: 'কণ্ঠ', ne: 'आवाज' };
+let said = { text: '', lang: 'en' }, talking = 0, chosen = {}; try { chosen = JSON.parse(localStorage.getItem('voices')) || {}; } catch { }
+const voicesFor = l => (synth?.getVoices() || []).filter(v => v.lang.toLowerCase().replace('_', '-').split('-')[0] === l || l === 'kok' && /^gom/i.test(v.lang)).sort((a, b) => /IN/i.test(b.lang) - /IN/i.test(a.lang));
+const voiceOf = l => { const a = voicesFor(l); return a.find(v => v.voiceURI === chosen[l]) || a[0]; };
+/* say maths the way a teacher would, in English */
+const aloud = (s, l) => l !== 'en' ? s.replace(/[*_#`]/g, '') : s.replace(/([a-zθ])″/g, '$1 double prime').replace(/([a-zθ])['′]/g, '$1 prime').replace(/²|\^2/g, ' squared').replace(/³|\^3/g, ' cubed').replace(/\^/g, ' to the power ').replace(/θ/g, 'theta').replace(/π/g, 'pi').replace(/=/g, ' equals ').replace(/·|\*/g, ' times ').replace(/\bsin\b/g, 'sine').replace(/\bcos\b/g, 'cosine').replace(/[_#`]/g, ' ');
+function hush() { talking++; synth?.cancel(); native?.stop(); $('hear').setAttribute('aria-pressed', false); if (audio) duck.gain.setTargetAtTime(1, audio.currentTime, .2); }
+function speech() {
+  hush(); const { text, lang: l } = said, me = talking; if (!text) return; const v = voiceOf(l), missing = () => { $('novoice').hidden = false; };
+  $('novoice').hidden = true; const end = () => { if (me === talking) hush(); };
+  if (native) { if (!native.speak(aloud(text, l), l)) return missing(); $('hear').setAttribute('aria-pressed', true); return; }
+  if (!synth || !v && synth.getVoices().length) return missing();
+  $('hear').setAttribute('aria-pressed', true); if (audio) duck.gain.setTargetAtTime(.22, audio.currentTime, .2);
+  const bits = aloud(text, l).match(/[^.!?।॥۔\n]+(?:[.!?।॥۔](?=\s|$)|[.!?](?=\S)[^.!?।॥۔\n]*)*/g) || [text]; // short pieces, as some browsers cut long speech
+  bits.map(b => b.trim()).filter(Boolean).forEach((b, i, a) => { const u = new SpeechSynthesisUtterance(b); if (v) u.voice = v; u.lang = v?.lang || l + '-IN'; u.rate = +$('rate').value; if (i === a.length - 1) u.onend = end; u.onerror = e => { if (me === talking && !/cancel|interrupt/.test(e.error)) { hush(); missing(); } }; synth.speak(u); });
+}
+function voiceList() { const a = voicesFor(lang), q = $('who'); q.replaceChildren(...a.map((v, i) => { const o = document.createElement('option'); o.value = v.voiceURI; o.textContent = `${i + 1}. ${v.name}`; return o; })); $('vbox').hidden = !a.length; if (a.length) q.value = voiceOf(lang).voiceURI; }
 
 /* ---------- 3. The worlds ---------- */
 const hex = (a, b, k) => { const p = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)), A = p(a), B = p(b); return `rgb(${A.map((v, i) => Math.round(mix(v, B[i], k)))})`; };
@@ -576,7 +632,7 @@ function launch() {
   catch (err) { note(tr(23) + (lang === 'en' ? ' ' : ' (') + err.message + (lang === 'en' ? '' : ')')); $('ai').hidden = !sample || !$('eq').value.trim(); return false; }
   $('talk').hidden = true; stopTalk();
   if (world && !calm.matches) { const s = document.createElement('canvas'); s.width = cv.width; s.height = cv.height; s.getContext('2d').drawImage(cv, 0, 0); wipe = { s, a: 0 }; shatter(); }
-  world = made; knobs(); tell(); measure(); return true;
+  world = made; knobs(); tell(); measure(); tune(); ambient(); if (sound && audio) wash('bandpass', 300, 3200, .45, .3); return true;
 }
 const note = s => { $('msg').textContent = s; };
 const tell = () => note([current.text, world.strip?.()].filter(Boolean).join('   ·   '));
@@ -594,14 +650,14 @@ function knobs() {
 }
 function measure() {
   const d = Math.min(2, devicePixelRatio || 1); w = cv.clientWidth; h = cv.clientHeight; if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
-  g.setTransform(d, 0, 0, d, 0, 0); const dock = $('dock').offsetHeight + 12; sh = Math.max(220, h - dock); $('pal').style.bottom = $('talk').style.bottom = dock + 14 + 'px';
+  g.setTransform(d, 0, 0, d, 0, 0); const dock = $('dock').offsetHeight + 12; sh = Math.max(220, h - dock); $('pal').style.bottom = $('snd').style.bottom = $('talk').style.bottom = dock + 14 + 'px';
 }
 function frame(now) {
   const dt = playing ? Math.min(now - last, 40) / 1000 : 0; last = now; T += dt; clock += dt;
   if (world) {
     world.draw(dt);
     if (wipe) { wipe.a += Math.min(1 / 25, 1 / 60 + dt / 3); const r = wipe.a ** 2 * Math.hypot(w, h) * 1.1; if (wipe.a > 1) wipe = null; else { g.save(); g.beginPath(); g.rect(0, 0, w, h); g.arc(w / 2, sh, r, 0, TAU, true); g.clip(); g.drawImage(wipe.s, 0, 0, w, h); g.restore(); g.strokeStyle = '#fff'; g.lineWidth = 22; g.beginPath(); g.arc(w / 2, sh, r, 0, TAU); g.stroke(); } }
-    drawBits(dt || (bits.length ? 1 / 60 : 0));
+    rhythm(); drawBits(dt || (bits.length ? 1 / 60 : 0));
   }
   requestAnimationFrame(frame);
 }
@@ -631,15 +687,15 @@ const plain = {
   trace: 'As t grows, one rule moves the point sideways and the other moves it up and down. Together they draw the path.',
   flower: 'The equation gives a distance r for every angle θ. Go all the way round and the tip draws a closed shape. A sine inside makes r grow and shrink, and each growth is one petal.'
 };
-let ctl = null; const stopTalk = () => { ctl?.abort(); ctl = null; };
+let ctl = null; const stopTalk = () => { hush(); said = { text: '', lang: 'en' }; ctl?.abort(); ctl = null; };
 async function explain() {
   if (!world) return; stopTalk(); $('talk').hidden = false; $('warn').hidden = !sample; $('pal').hidden = true;
-  if (!sample) { $('say').textContent = plain[current.kind]; return; }
+  tune(); const read1 = (text, l) => { $('say').textContent = text; said = { text, lang: l }; if (sound) speech(); }; if (!sample) { read1(plain[current.kind], 'en'); return; }
   const c = ctl = new AbortController(); $('say').textContent = tr(21);
   try {
     const { text } = await sample(`You are a warm, clear maths teacher. A student typed this equation into an animated simulator: ${JSON.stringify($('eq').value)}\nThe app read it as: ${current.text}\nCalculated facts you may use: ${[world.strip?.(), world.facts?.()].filter(Boolean).join('; ') || 'none'}. Do not state any other calculated number unless you are certain of it.\nOn screen: ${about[current.kind]}.\nWrite in ${LANG[lang][1]}${lang === 'en' ? '' : ` (${LANG[lang][0]}), in its own script, but keep equations and symbols in normal maths notation`}. In at most 90 words and short simple sentences, explain what the equation says, what each number in it does to the picture, and end with one thing to try on the sliders. The sliders change these numbers only: ${[...letters(current).map(k => `${k} = ${num(con[k])}`), ...numbers($('eq').value).map(n => n.v)].slice(0, 4).join(', ') || 'none'}. Plain text only, no markdown.`, { signal: c.signal, onText: ({ text }) => { if (ctl === c) $('say').textContent = text; } });
-    if (ctl === c) $('say').textContent = text;
-  } catch (e) { if (ctl === c) $('say').textContent = plain[current.kind] + '\n\n(The AI could not answer just now, so this is the built-in explanation.)'; }
+    if (ctl === c) read1(text, lang);
+  } catch (e) { if (ctl === c) read1(plain[current.kind] + '\n\n(The AI could not answer just now, so this is the built-in explanation.)', 'en'); }
 }
 async function convert() {
   const typed = $('eq').value; $('ai').hidden = true; $('msg').textContent = tr(21);
@@ -660,7 +716,7 @@ function speak(l, save) {
   lang = LANG[l] ? l : 'en'; words = LANG[lang][3].split('|'); document.documentElement.lang = lang; const rtl = ['ur', 'sd', 'ks'].includes(lang) ? 'rtl' : 'ltr', font = LANG[lang][2];
   if (font && !document.getElementById('nf-' + lang)) { const k = document.createElement('link'); k.id = 'nf-' + lang; k.rel = 'stylesheet'; k.href = `https://fonts.googleapis.com/css2?family=${font.replace(/ /g, '+')}:wght@400;700&display=swap`; document.head.append(k); }
   document.body.style.fontFamily = `'Baloo 2'${font ? `,'${font}'` : ''},system-ui,sans-serif`; for (const i of ['worlds', 'talk', 'cfg', 'knobs']) $(i).dir = rtl;
-  $('go').textContent = tr(0); $('palt').textContent = tr(1); $('play').textContent = tr(playing ? 2 : 3); $('snd').textContent = tr(4); $('grid').textContent = tr(5); $('shut').textContent = $('done').textContent = tr(6); $('th').textContent = tr(7); $('ch').textContent = tr(8); $('gear').setAttribute('aria-label', tr(8)); $('lh').textContent = tr(9); $('ai').textContent = tr(22); $('warn').textContent = tr(27);
+  $('go').textContent = tr(0); $('palt').textContent = tr(1); $('play').textContent = tr(playing ? 2 : 3); $('snd').setAttribute('aria-label', tr(4)); $('hear').textContent = $('try').textContent = LISTEN[lang] || LISTEN.en; $('vh').textContent = VOICE[lang] || VOICE.en; voiceList(); hush(); $('grid').textContent = tr(5); $('shut').textContent = $('done').textContent = tr(6); $('th').textContent = tr(7); $('ch').textContent = tr(8); $('gear').setAttribute('aria-label', tr(8)); $('lh').textContent = tr(9); $('ai').textContent = tr(22); $('warn').textContent = tr(27);
   $('worlds').replaceChildren(...[11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 10].map(i => { const b = document.createElement('button'); b.type = 'button'; b.textContent = tr(i); return b; }));
   for (const b of $('langs').children) b.setAttribute('aria-pressed', b.dataset.l === lang); if (world) knobs(); measure(); if (save) try { localStorage.setItem('lang', lang); } catch { }
 }
@@ -672,8 +728,13 @@ $('gear').onclick = () => { $('book').hidden = true;  $('cfg').hidden = !$('cfg'
 const zoomBy = m => { zoom = clamp(zoom * m, .1, 12); world?.fit?.(true); if (world?.o) world.o.width = 1; if (world) tell(); }; $('zin').onclick = () => zoomBy(1.35); $('zout').onclick = () => zoomBy(1 / 1.35); cv.addEventListener('wheel', e => { e.preventDefault(); zoomBy(Math.exp(-clamp(e.deltaY, -80, 80) / 400)); }, { passive: false });
 $('ttl').innerHTML = [...'Equation playground'].map((c, i) => c === ' ' ? ' ' : `<span aria-hidden="true" style="animation-delay:${i * .09}s">${c}</span>`).join('');
 $('f').onsubmit = e => { e.preventDefault(); if (launch()) $('eq').blur(); };
-$('play').onclick = () => { playing = !playing; $('play').textContent = tr(playing ? 2 : 3); };
-$('snd').onclick = () => { sound = !sound; try { audio ??= new AudioContext(); audio.resume(); } catch { sound = false; } $('snd').setAttribute('aria-pressed', sound); plink(5); };
+$('play').onclick = () => { playing = !playing; $('play').textContent = tr(playing ? 2 : 3); ambient(); };
+const setSound = on => { sound = on; $('snd').setAttribute('aria-pressed', on); if (on) { tune(); audio?.resume(); lastHit = 0; plink(5); } else hush(); ambient(); try { localStorage.setItem('mute', on ? '' : '1'); } catch { } };
+$('snd').onclick = () => setSound(!sound); try { if (localStorage.getItem('mute')) { sound = false; $('snd').setAttribute('aria-pressed', false); } } catch { }
+addEventListener('pointerup', () => { tune(); if (audio?.state === 'suspended') audio.resume(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) hush(); ambient(); });
+$('hear').onclick = () => { if ($('hear').getAttribute('aria-pressed') === 'true') hush(); else speech(); };
+$('who').onchange = e => { chosen[lang] = e.target.value; try { localStorage.setItem('voices', JSON.stringify(chosen)); } catch { } $('try').click(); }; $('try').onclick = () => { said = { text: lang === 'en' ? 'Hello! Let us explore an equation together.' : `${tr(7)}. ${tr(1)}.`, lang }; speech(); };
+if (synth) synth.onvoiceschanged = voiceList;
 $('grid').onclick = () => { graph = !graph; $('grid').setAttribute('aria-pressed', graph); };
 $('pal').onclick = explain; $('shut').onclick = () => { stopTalk(); $('talk').hidden = true; $('pal').hidden = false; }; $('ai').onclick = convert;
 const tv = new MutationObserver(() => { if ($('talk').hidden) $('pal').hidden = false; }); tv.observe($('talk'), { attributes: true });
